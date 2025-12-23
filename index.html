@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberShield Portal | 資安指揮中心旗艦版</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <!-- Global UI -->
+  <div id="notification-toast-container"></div>
+  <div id="ai-chat-bubble" title="CyberShield Assistant">🤖</div>
+
+  <aside class="sidebar">
+    <div class="logo">
+      <img src="assets/img/favicon.png" alt="Logo" style="width: 32px; height: 32px;"> <span>CyberShield</span>
+    </div>
+    <div class="sidebar-profile"
+      style="padding: 1.5rem; border-bottom: 1px solid var(--glass-border); margin-bottom: 1rem; cursor:pointer;">
+      <div style="display:flex; align-items:center; gap:1rem;">
+        <div class="profile-avatar">👤</div>
+        <div>
+          <div style="font-weight:700; color:#fff;">Admin User</div>
+          <div style="font-size:0.75rem; color:var(--ok);">🟢 在線中 (Online)</div>
+        </div>
+      </div>
+    </div>
+    <nav>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="#home" data-target="home" class="active">
+            <span class="nav-icon">🏠</span> <span>首頁總覽</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#dashboard" data-target="dashboard">
+            <span class="nav-icon">📊</span> <span>數據中樞</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#threat-analysis" data-target="threat-analysis">
+            <span class="nav-icon">🛡️</span> <span>威脅分析</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#solutions" data-target="solutions">
+            <span class="nav-icon">💡</span> <span>解決方案</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#toolbox" data-target="toolbox">
+            <span class="nav-icon">🧰</span> <span>資安工具箱</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#learning" data-target="learning">
+            <span class="nav-icon">🎓</span> <span>學習中心</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#core" data-target="core">
+            <span class="nav-icon">⚙️</span> <span>核心能力</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#quiz" data-target="quiz">
+            <span class="nav-icon">🧩</span> <span>互動測驗</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#ai-war-room" data-target="ai-war-room">
+            <span class="nav-icon">🤖</span> <span>AI 戰情室</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#compliance" data-target="compliance">
+            <span class="nav-icon">⚖️</span> <span>合規中心</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#intelligence" data-target="intelligence">
+            <span class="nav-icon">🔗</span> <span>威脅情資</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#support" data-target="support">
+            <span class="nav-icon">🛠️</span> <span>技術支援</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-health"
+      style="padding: 1rem 1.5rem; background: rgba(0,240,240,0.05); margin: 1rem; border-radius: 12px; border: 1px solid var(--glass-border);">
+      <div style="font-size:0.7rem; color:var(--muted); text-transform:uppercase; margin-bottom:0.5rem;">System Health
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-size:0.8rem; font-weight:700;">Latency: <span id="health-ping"
+            style="color:var(--ok);">12ms</span></div>
+        <div style="width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 8px var(--ok);">
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-footer" style="padding: 1rem 1.5rem; border-top: 1px solid var(--glass-border);">
+      <div
+        style="font-size:0.7rem; color:var(--muted); text-transform:uppercase; margin-bottom:0.75rem; letter-spacing:1px;">
+        Theme Selector</div>
+      <div class="theme-hub">
+        <div class="theme-dot" data-theme="quantum" style="background:#00f0f0;" title="Quantum Blue"></div>
+        <div class="theme-dot" data-theme="forest" style="background:#10b981;" title="Emerald Forest"></div>
+        <div class="theme-dot" data-theme="neon" style="background:#ff00ff;" title="Cyberpunk Neon"></div>
+        <div class="theme-dot" data-theme="gold" style="background:#ffbf00;" title="Midnight Gold"></div>
+        <div class="theme-dot" data-theme="light" style="background:#2563eb;" title="Solar Light"></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="top-bar">
+      <button id="sidebar-toggle" class="btn-icon sidebar-toggle">☰</button>
+      <div class="top-bar-search">
+        <span class="icon">🔍</span>
+        <input type="text" id="global-search-input" placeholder="搜尋功能、解決方案、工具...">
+        <div id="search-results-dropdown" class="search-dropdown">
+        </div>
+      </div>
+      <div class="top-bar-status">
+        <div id="connection-status" class="status-text status-ok">🌐 系統連機中</div>
+        <div id="threat-level-badge" class="badge badge-danger">
+          ⚠️ 威脅等級：中</div>
+      </div>
+    </header>
+
+    <!-- ============================================== -->
+    <!-- 0. 首頁 (Portal Home) Section - NEW -->
+    <!-- ============================================== -->
+    <section id="home" class="section active">
+      <div class="hero-banner"
+        style="background: linear-gradient(135deg, rgba(0,240,240,0.1), rgba(189,0,255,0.1)); padding: 4rem 2rem; border-radius: 20px; border: 1px solid var(--glass-border); text-align: center; margin-bottom: 2rem; position: relative; overflow: hidden;">
+        <div
+          style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: var(--accent); opacity: 0.1; filter: blur(50px); border-radius: 50%;">
+        </div>
+        <h1 style="font-size: 3rem; margin-bottom: 1rem; letter-spacing: -1px;">歡迎使用 <span
+            style="color: var(--accent);">CyberShield</span></h1>
+        <p style="font-size: 1.25rem; color: var(--muted); max-width: 700px; margin: 0 auto 2.5rem;">
+          您最值得信賴的全方位資安監控與防護門戶。結合 AI 智能分析與即時全球情報，守護您的企業安全。</p>
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+          <button class="btn btn-primary" onclick="goTo('dashboard')">進入數據中樞</button>
+          <button class="btn btn-secondary" onclick="goTo('ai-war-room')">AI 戰情分析</button>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card col-4" style="text-align: center;">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem;">🛡️</div>
+          <h3>即時防禦</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">24/7 自動化監控，阻斷來自全球的惡意攻擊嘗試。</p>
+        </div>
+        <div class="card col-4" style="text-align: center;">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem;">🧠</div>
+          <h3>AI 決策</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">搭載 Gemini AI 引擎，智慧預測潛在漏洞並提供應對方案。</p>
+        </div>
+        <div class="card col-4" style="text-align: center;">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem;">🎓</div>
+          <h3>資安素養</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">透過互動測驗與模擬器，全面提升團隊的資安意識。</p>
+        </div>
+      </div>
+
+      <h2 style="margin-top: 3rem; margin-bottom: 1.5rem;">🔔 最近活動建議</h2>
+      <div class="card">
+        <div id="home-activity-list" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div
+            style="display: flex; align-items: center; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--glass-border);">
+            <div style="background: var(--ok); width: 10px; height: 10px; border-radius: 50%;"></div>
+            <div>
+              <div style="font-weight: 700;">系統巡檢完成</div>
+              <div style="font-size: 0.8rem; color: var(--muted);">所有節點運作正常，未發現關鍵漏洞。</div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <div style="background: var(--accent); width: 10px; height: 10px; border-radius: 50%;"></div>
+            <div>
+              <div style="font-weight: 700;">API Key 狀態</div>
+              <div style="font-size: 0.8rem; color: var(--muted);">AI 功能已連線，建議定期更換 Key 以保持安全。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 1. 數據中樞 (Dashboard) Section -->
+    <!-- ============================================== -->
+    <section id="dashboard" class="section">
+      <h1>📊 數據中樞：企業資安防禦總覽</h1>
+
+
+      <!-- Gemini API Infosec Introduction -->
+      <div class="card mb-2">
+        <div class="card-title">🤖 資安科普與重要性 (Gemini AI 簡介)</div>
+        <p style="color:var(--muted)">點擊按鈕，由 AI 生成一篇關於資訊安全重要性的專業介紹。</p>
+        <button id="infosec-intro-btn" class="btn btn-secondary mt-1">
+          <div class="loader"></div>
+          <span>🧠 生成資安介紹</span>
+        </button>
+        <div id="infosec-intro-output" class="llm-output-card" style="display: none;"></div>
+      </div>
+
+      <div class="card mb-1">
+        <div class="card-title">⚙️ 系統設定與 API Key 管理</div>
+        <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+          <div style="flex:1; min-width:220px; display:flex; gap:0.5rem; align-items:center;">
+            <input type="password" id="api-key-input" class="form-input" placeholder="輸入 Gemini API Key"
+              style="flex:1;">
+            <label
+              style="display:flex; align-items:center; gap:0.25rem; color:var(--muted); font-size:0.8rem; white-space:nowrap;"><input
+                type="checkbox" id="api-nosave">不儲存</label>
+          </div>
+          <div style="display:flex; gap:0.5rem; align-items:center;">
+            <label style="color:var(--muted); font-size:0.9rem;">強調色</label>
+            <input type="color" id="accent-color-picker" value="#00f0f0"
+              style="border:none; cursor:pointer; width:40px; height:30px; background:none;">
+          </div>
+          <button id="save-api-key-btn" class="btn btn-primary">💾 儲存設定</button>
+          <span id="api-mode-indicator" style="color:var(--muted); margin-left:0.5rem;"></span>
+        </div>
+      </div>
+      <h2>📊 資安態勢概覽</h2>
+      <div class="controls-container">
+        <button id="pause-toggle" class="btn btn-secondary">⏸️ 暫停更新</button>
+        <label style="color:var(--muted)">更新頻率</label>
+        <select id="update-interval" class="form-input" style="width:120px;">
+          <option value="500">0.5 秒</option>
+          <option value="1000">1 秒</option>
+          <option value="2000" selected>2 秒</option>
+          <option value="5000">5 秒</option>
+        </select>
+        <button id="export-csv-btn" class="btn btn-primary">📄 匯出 CSV</button>
+        <button id="export-png-btn" class="btn btn-secondary">🖼️ 匯出 PNG</button>
+        <button id="export-pdf-report-btn" class="btn btn-primary">📑 生成 PDF 報告</button>
+        <button id="export-zip-btn" class="btn btn-secondary">📦 全部匯出 ZIP</button>
+      </div>
+
+      <!-- NEW: Global Threat Map -->
+      <div class="card mb-2" style="padding: 0; overflow: hidden; border: 1px solid var(--accent-glow);">
+        <div class="card-title"
+          style="padding: 1.5rem 1.75rem 0.5rem 1.75rem; display: flex; justify-content: space-between; align-items: center;">
+          <span>🌍 全球即時威脅地圖 (Global Live Threat Map)</span>
+          <div class="badge badge-danger">LIVE ATTACK MONITOR</div>
+        </div>
+        <div class="map-viz-container"
+          style="height: 400px; background: radial-gradient(circle at center, #0a1929, #050a0f);">
+          <canvas id="world-map-canvas"></canvas>
+          <div class="map-overlay">
+            <div
+              style="font-size: 0.75rem; color: var(--accent); font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem;">
+              Attack Origin Detected</div>
+            <div id="map-status-text" style="font-size: 0.9rem; color: #fff;">Scanning global nodes...</div>
+          </div>
+          <div class="map-legend" style="bottom: 1rem; right: 1rem; top: auto;">
+            <div class="legend-item"><span class="legend-dot"
+                style="background: var(--danger); box-shadow: 0 0 10px var(--danger);"></span> <span
+                style="font-size: 0.7rem;">Targeted Attack</span></div>
+            <div class="legend-item"><span class="legend-dot"
+                style="background: var(--accent); box-shadow: 0 0 10px var(--accent);"></span> <span
+                style="font-size: 0.7rem;">Secured Node</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="dashboard-grid">
+
+        <!-- Metric Card 1: Total Traffic -->
+        <div class="card col-3">
+          <div class="card-title"><span class="icon">🌐</span>今日總流量 (GB)</div>
+          <div id="metric-traffic" class="metric-value counter-up">1,500</div>
+          <div class="metric-label">每 2 秒更新一次</div>
+        </div>
+
+        <!-- Metric Card 2: Attacks Blocked -->
+        <div class="card col-3">
+          <div class="card-title"><span class="icon">🛡️</span>攻擊封鎖次數</div>
+          <div id="metric-blocked" class="metric-value counter-up">12,458</div>
+          <div class="metric-label">每日即時累計</div>
+        </div>
+
+        <!-- Metric Card 3: Packet Cleaning Rate -->
+        <div class="card col-3">
+          <div class="card-title"><span class="icon">🧹</span>封包清洗率</div>
+          <div id="metric-clean-rate" class="metric-value counter-up">99.12%</div>
+          <div class="metric-label">維持 98%~100% 濾波率</div>
+        </div>
+
+        <!-- Metric Card 4: System Status -->
+        <div class="card col-3">
+          <div class="card-title"><span id="status-light" class="status-light ok"></span>系統狀態</div>
+          <div id="metric-status" class="metric-value status-ok">🟢 運作正常</div>
+          <div class="metric-label">安全防禦活躍中</div>
+        </div>
+
+        <div class="card col-8">
+          <div class="card-title"><span class="icon">📈</span>流量占比趨勢圖 (過去 30 分)</div>
+          <div style="position: relative; height: 220px; width: 100%;">
+            <canvas id="trafficTrendChart"></canvas>
+          </div>
+        </div>
+        <div class="card col-4">
+          <div class="card-title"><span class="icon">📊</span>攻擊類型分布 (過去 30 分)</div>
+          <div style="position: relative; height: 220px; width: 100%;">
+            <canvas id="attackDistChart"></canvas>
+          </div>
+        </div>
+      </div> <!-- End of first dashboard-grid -->
+
+      <h2 style="margin-top: 4rem; margin-bottom: 1.5rem;">📝 詳細系統日誌</h2>
+      <div class="card">
+        <div class="card-title"><span class="icon">📋</span>即時防禦日誌</div>
+        <div style="display:flex; gap:0.75rem; align-items:center; margin-top:0.5rem; flex-wrap:wrap;">
+          <input type="text" id="log-filter-input" class="form-input" placeholder="輸入關鍵字過濾事件類型/來源 IP" style="flex:1;">
+          <label style="color:var(--muted)">顯示筆數</label>
+          <select id="log-limit-select" class="form-input" style="width:120px;">
+            <option value="10">10</option>
+            <option value="20" selected>20</option>
+            <option value="50">50</option>
+          </select>
+          <button id="clear-log-filter-btn" class="btn btn-secondary">清除</button>
+        </div>
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>時間</th>
+              <th>事件類型</th>
+              <th>來源 IP</th>
+              <th>狀態</th>
+            </tr>
+          </thead>
+          <tbody id="log-table-body">
+            <!-- Content dynamic -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 2. 威脅分析 (Threat Analysis) Section - 強固 -->
+    <!-- ============================================== -->
+    <section id="threat-analysis" class="section">
+      <h1>🛡️ 威脅分析與防禦建議</h1>
+
+
+      <!-- LLM Feature 1: Grounded Threat Explanation -->
+      <div class="card">
+        <div class="card-title"><span class="icon">🤖</span>威脅深度解析 (Gemini AI)</div>
+        <p style="color:var(--muted)">輸入任何資安術語或攻擊名稱，由 AI 為您解析其原理、影響與防禦策略。</p>
+        <div class="form-group" style="display:flex; gap: 1rem;">
+          <input type="text" id="threat-input" class="form-input" placeholder="例如：Ransomware, Zero Trust, Phishing"
+            style="flex-grow:1;">
+          <button id="analyze-threat-btn" class="btn btn-primary">
+            <div class="loader"></div>
+            <span>🔍 深入分析威脅</span>
+          </button>
+        </div>
+
+        <h2>📋 分析結果與建議</h2>
+        <div id="threat-explanation-output" class="llm-output-card">
+          請輸入資安用語並點擊分析...
+        </div>
+        <div id="threat-analysis-output" class="llm-output-card" style="display:none; margin-top:0.75rem;"></div>
+        <div id="threat-intel-output" class="llm-output-card" style="display:none; margin-top:0.5rem;"></div>
+        <div id="threat-sources" style="font-size: 0.9rem; color: var(--muted); margin-top: 1rem;"></div>
+      </div>
+
+      <!-- 2.0 New Feature: Threat Topology -->
+      <div class="card" style="margin-top:1.5rem;">
+        <div class="card-title"><span class="icon">🕸️</span> 威脅關聯拓撲 (Topology Map)</div>
+        <p style="color:var(--muted)">視覺化顯示當前警報中的攻擊者、入侵路徑與受影響資產的關聯係。</p>
+        <div id="topology-chart-container" class="topology-container">
+          <canvas id="topologyCanvas" style="width:100%; height:100%;"></canvas>
+          <div style="position:absolute; bottom:10px; right:10px; font-size:0.7rem; color:var(--muted);">此圖表為關聯模擬
+          </div>
+        </div>
+        <button id="refresh-topology-btn" class="btn btn-secondary" style="margin-top:1rem; width:100%;">🔄
+          更新拓撲關聯</button>
+      </div>
+
+      <!-- 2.0 New Feature: DarkWeb Monitor -->
+      <div class="card" style="margin-top:1.5rem;">
+        <div class="card-title"><span class="icon">🌐</span> 暗網監控警示模組 (DarkWeb Monitor)</div>
+        <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+          <input type="text" id="darkweb-query-input" class="form-input" placeholder="輸入企業網域或關鍵字，例如 example.com"
+            style="flex:1;">
+          <button id="darkweb-scan-btn" class="btn btn-danger">🕵️ 啟動深度偵測</button>
+        </div>
+        <div id="darkweb-scan-output" class="llm-output-card"
+          style="display:none; margin-top:1rem; border-color:var(--danger);"></div>
+      </div>
+
+      <div class="card" style="margin-top:1rem;">
+        <div class="card-title">🕵️ 詐騙關聯圖譜（搜尋與關聯）</div>
+        <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+          <input type="text" id="fraud-graph-search" class="form-input" placeholder="輸入關鍵字，例如：假客服、釣魚、交友、深偽、話術..."
+            style="flex:1;">
+          <button id="fraud-graph-search-btn" class="btn btn-secondary">🔍 搜尋</button>
+        </div>
+        <div id="fraud-quick-tags" style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.5rem;"></div>
+        <div style="display:flex; gap:0.5rem; align-items:center; margin-top:0.25rem; flex-wrap:wrap;">
+          <span style="color:var(--muted);">📜 搜尋歷史：</span>
+          <div id="fraud-history" style="display:flex; gap:0.5rem; flex-wrap:wrap;"></div>
+          <button id="fraud-history-clear" class="btn btn-secondary">🗑️ 清除歷史</button>
+          <button id="fraud-manage-sources" class="btn btn-secondary">🔌 管理來源</button>
+          <button id="fraud-manage-synonyms" class="btn btn-secondary">📚 管理同義詞</button>
+        </div>
+        <div id="fraud-graph-output" class="llm-output-card" style="margin-top:0.75rem; display:none;"></div>
+        <div id="fraud-graph-viz"
+          style="margin-top:0.75rem; height:260px; background:var(--glass); border-radius:0.75rem;"></div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.5rem;">
+          <button id="fraud-graph-export-png" class="btn btn-secondary">🖼️ 下載圖表 PNG</button>
+          <button id="fraud-graph-export-nodes" class="btn btn-secondary">📄 下載節點 CSV</button>
+          <button id="fraud-graph-export-edges" class="btn btn-secondary">🔗 下載連線 CSV</button>
+        </div>
+        <h2 style="margin-top:1rem;">📋 分析結果與建議</h2>
+        <div id="fraud-analysis-output" class="llm-output-card" style="display:none;"></div>
+        <div id="fraud-intel-output" class="llm-output-card" style="display:none; margin-top:0.5rem;"></div>
+      </div>
+
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 3. 解決方案 (Solutions) Section -->
+    <!-- ============================================== -->
+    <section id="solutions" class="section">
+      <h1>💡 企業資安解決方案</h1>
+
+
+      <!-- Solutions Architecture Diagram Introduction (Simulated) -->
+      <div class="card mb-2">
+        <div class="card-title">🏗️ 解決方案架構介紹</div>
+        <p style="color:var(--muted)">點擊按鈕，由 AI 生成一份針對整體解決方案架構的詳盡介紹。</p>
+        <button id="solution-arch-btn" class="btn btn-secondary mt-1">
+          <div class="loader"></div>
+          <span>📝 生成架構介紹</span>
+        </button>
+        <div id="solution-arch-output" class="llm-output-card" style="display: none;"></div>
+
+        <div
+          style="background-color: var(--bg); border: 2px dashed var(--accent); padding: 2rem; border-radius: 0.75rem; text-align: center; margin-top: 1.5rem;">
+          <!-- Simulated Architecture Diagram -->
+          <p style="color: var(--accent); font-weight: bold;">[模擬] 企業級資安解決方案架構圖</p>
+          <p style="color: var(--muted); font-size: 0.9rem;">(Zero Trust Core - Cloud Defense - EDR - SOC Platform)</p>
+        </div>
+      </div>
+
+      <h2>🛡️ 50+ 資安解決方案 (橫向滾動)</h2>
+      <p style="color:var(--muted); margin-bottom: 1rem;">點擊卡片「了解更多」，將由 AI 生成該方案的專業介紹。</p>
+      <div id="solutions-list" class="horizontal-scroller">
+        <!-- Solutions will be generated here -->
+      </div>
+
+      <h2 style="margin-top:1.5rem;">🚫 反網路詐騙解決方案 (50+)</h2>
+      <p style="color:var(--muted); margin-bottom: 1rem;">針對詐騙場景的落地方案，包含技術介紹與核驗機制。</p>
+      <div id="fraud-solutions-list" class="horizontal-scroller"></div>
+
+      <h2 style="margin-top:1rem;">🔒 個人資料外露防護 (50+)</h2>
+      <p style="color:var(--muted); margin-bottom: 1rem;">聚焦個資保護與治理，提供分級介紹與檢查清單。</p>
+      <div id="privacy-solutions-list" class="horizontal-scroller"></div>
+
+      <div class="card" style="margin-top:1rem;">
+        <div class="card-title">ℹ️ 同步指引面板</div>
+        <div id="guide-panel" class="llm-output-card">點擊上方任一項目後，將在此顯示同步指引資訊。</div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 4. 資安工具箱 (Toolbox) Section -->
+    <!-- ============================================== -->
+    <section id="toolbox" class="section">
+      <h1>🧰 實用資安工具箱與 AI 互動</h1>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-title">🛡️ 網站安全標頭快檢</div>
+        <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+          <input type="url" id="headers-url-input" class="form-input" placeholder="輸入要檢測的網址 (需允許 CORS)"
+            style="flex:1; min-width:260px;">
+          <button id="headers-check-btn" class="btn btn-secondary">檢查標頭</button>
+        </div>
+        <div id="headers-check-output" class="llm-output-card" style="margin-top:0.75rem; display:none;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-title">📧 DMARC / SPF 模擬檢查</div>
+        <div style="display:grid; gap:0.5rem; grid-template-columns:1fr;">
+          <input type="text" id="dmarc-domain-input" class="form-input" placeholder="輸入網域，例如：example.com">
+          <textarea id="dmarc-txt-input" class="form-input" rows="2" placeholder="（選填）貼上 _dmarc TXT 內容"></textarea>
+          <textarea id="spf-txt-input" class="form-input" rows="2" placeholder="（選填）貼上 SPF TXT 內容"></textarea>
+          <button id="dmarc-check-btn" class="btn btn-secondary">模擬檢查</button>
+        </div>
+        <div id="dmarc-check-output" class="llm-output-card" style="margin-top:0.75rem; display:none;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-title">🍪 Cookie 屬性檢測</div>
+        <textarea id="cookie-input" class="form-input" rows="2" placeholder="貼上 Set-Cookie 標頭或 Cookie 字串"></textarea>
+        <button id="cookie-check-btn" class="btn btn-secondary" style="margin-top:0.5rem;">🔍 分析 Cookie</button>
+        <div id="cookie-check-output" class="llm-output-card" style="margin-top:0.75rem; display:none;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-title">⚠️ 混合內容載入檢測</div>
+
+        <!-- NEW: Anti-Fraud Learning Center -->
+        <h2 style="margin-top:2rem;">🕵️‍♂️ 反網路詐騙學習中心 (50+)</h2>
+        <p style="color:var(--muted); margin-bottom: 1rem;">聚焦詐騙類型、話術拆解與情境演練。</p>
+        <div id="fraud-learning-list" class="horizontal-scroller"></div>
+
+        <!-- NEW: Privacy Protection Learning Center -->
+        <h2 style="margin-top:2rem;">🔒 個人資料外露學習中心 (50+)</h2>
+        <p style="color:var(--muted); margin-bottom: 1rem;">專注個資治理、外洩稽核與修復。</p>
+        <div id="privacy-learning-list" class="horizontal-scroller"></div>
+
+        <p style="color:var(--muted)">針對 HTTPS 頁面檢查是否載入 HTTP 資源</p>
+        <button id="mixed-check-btn" class="btn btn-secondary">🔍 檢測頁面</button>
+        <div id="mixed-check-output" class="llm-output-card" style="margin-top:0.75rem; display:none;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-title">🐛 CVE 漏洞趨勢查詢</div>
+        <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+          <input type="text" id="cve-keyword-input" class="form-input" placeholder="輸入軟體/關鍵字，例如：OpenSSL, Chrome"
+            style="flex:1; min-width:260px;">
+          <button id="cve-fetch-btn" class="btn btn-secondary">🔍 搜尋漏洞</button>
+        </div>
+        <div id="cve-output" class="llm-output-card" style="margin-top:0.75rem; display:none;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom: 2rem; border:2px solid var(--accent);">
+        <div class="card-title"><span class="icon">🤖</span> AI 程式碼漏洞檢測 (AI Code Auditor)</div>
+        <p style="color:var(--muted)">貼上程式碼片段，由 AI 檢測潛在資安弱點 (SQLi, XSS, Buffer Overflow 等)。</p>
+        <textarea id="code-auditor-input" class="form-input" rows="8"
+          placeholder="貼上程式碼 (例如 PHP, Javascript, Python)..."
+          style="font-family:monospace; font-size:0.9rem; margin-top:0.5rem;"></textarea>
+        <button id="code-auditor-btn" class="btn btn-primary" style="margin-top: 0.75rem; width:100%;">
+          <div class="loader"></div>
+          <span>🚀 執行 AI 安全審查</span>
+        </button>
+        <div id="code-auditor-output" class="llm-output-card" style="display:none; margin-top:1rem;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-title"><span class="icon">🌍</span> Whois & IP 威脅情資深度查詢</div>
+        <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+          <input type="text" id="ip-intel-input" class="form-input" placeholder="輸入 IP 或網域"
+            style=" flex:1; min-width:260px;">
+          <button id="ip-intel-btn" class="btn btn-secondary">🔍 查詢威脅情資</button>
+        </div>
+        <div id="ip-intel-output" class="llm-output-card" style="margin-top:0.75rem; display:none;"></div>
+      </div>
+
+      <!-- AI Interaction: Problem Solver -->
+      <div class="card mb-2">
+        <div class="card-title">🤖 AI 工具推薦顧問</div>
+        <p style="color:var(--muted)">描述您遇到的資安或網路問題，AI 將推薦相關工具來幫助您解決。</p>
+        <div class="form-group" style="display:flex; gap: 1rem;">
+          <input type="text" id="tool-problem-input" class="form-input" placeholder="例如：我的網路速度很慢，該怎麼辦?"
+            style="flex-grow:1;">
+          <button id="tool-recommend-btn" class="btn btn-primary">
+            <div class="loader"></div>
+            <span>💡 推薦工具</span>
+          </button>
+        </div>
+        <div id="tool-recommend-output" class="llm-output-card">
+          AI 推薦結果將顯示於此...
+        </div>
+      </div>
+
+      <h2>🧰 50+ 實用資安工具 (橫向滾動)</h2>
+      <p style="color:var(--muted); margin-bottom: 1rem;">點擊「使用教學」，將由 AI 說明該工具的功能與使用介紹。</p>
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-title">🕵️ 個資外露風險檢測</div>
+        <div style="display:grid; gap:0.5rem; grid-template-columns:1fr 1fr;">
+          <input type="email" id="privacy-email-input" class="form-input" placeholder="Email（選填）">
+          <input type="text" id="privacy-phone-input" class="form-input" placeholder="手機號碼（選填）">
+          <input type="text" id="privacy-domain-input" class="form-input" placeholder="常用帳號/網域暱稱（選填）">
+        </div>
+        <button id=" privacy-risk-btn" class="btn btn-secondary" style="margin-top:0.75rem;">🔍 立即檢測</button>
+        <div id="privacy-risk-output" class="llm-output-card" style="margin-top:0.75rem; display:none;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-title">📂 本地檔案關鍵字掃描</div>
+        <p style="color:var(--muted)">上傳純文字或 CSV，進行敏感關鍵字掃描（純前端運算，不需上傳）。</p>
+        <input type="file" id="leak-file-input" accept=".txt,.csv,.log,.json" class="form-input">
+        <div style="display:grid; gap:0.5rem; grid-template-columns:1fr 1fr; margin-top:0.5rem;">
+          <input type="text" id="leak-whitelist-domains" class="form-input" placeholder="白名單網域 (逗號分隔)">
+          <textarea id=" leak-custom-keywords" class="form-input" rows="2" placeholder="自訂關鍵字 (逗號分隔)"></textarea>
+        </div>
+        <div style=" display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.5rem;">
+          <button id="leak-scan-btn" class="btn btn-secondary">🔍 掃描檔案</button>
+          <button id="leak-rules-import-btn" class="btn btn-secondary">📥 匯入規則</button>
+          <button id="leak-rules-export-btn" class="btn btn-secondary">📤 匯出規則</button>
+          <input type="file" id="leak-rules-import-input" accept=".json" style="display:none;">
+          <button id="leak-rules-demo-btn" class="btn btn-secondary">🔄 載入示範規則</button>
+          <button id="leak-download-demo-file-btn" class="btn btn-secondary">⬇️ 下載測試檔</button>
+        </div>
+        <div id="leak-scan-progress" class="llm-output-card" style="margin-top:0.5rem; display:none;"></div>
+        <div id="leak-scan-output" class="llm-output-card" style="margin-top:0.75rem; display:none;"></div>
+      </div>
+
+      <h2>🚫 反網路詐騙工具箱 (橫向滾動)</h2>
+      <p style="color:var(--muted); margin-bottom: 1rem;">點擊「功能介紹」，了解工具用途與取捨建議。</p>
+      <div id="anti-fraud-list" class="horizontal-scroller"></div>
+
+      <h2 style="margin-top:1.5rem;">🔒 個人資安防護工具集 (橫向滾動)</h2>
+      <p style="color:var(--muted); margin-bottom: 1rem;">提供個資保護與外洩檢測工具，提供教學與防護建議。</p>
+      <div id="privacy-protect-list" class="horizontal-scroller"></div>
+
+      <div id="toolbox-list" class="horizontal-scroller">
+        <!-- Toolbox items will be generated here -->
+      </div>
+
+      <!-- 2.0 New Feature: Auto-Response Playbooks -->
+      <div class="card" style="margin-top:2rem; border:1px solid var(--accent);">
+        <div class="card-title"><span class="icon">🤖</span> 自動應變劇本箱 (Auto Playbooks)</div>
+        <p style="color:var(--muted)">點擊一種情境，系統將對應自動執行處置腳本與應變步驟。</p>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn btn-secondary playbook-btn" data-scenario="Brute Force">🔒 暴力破解處置</button>
+          <button class="btn btn-secondary playbook-btn" data-scenario="Web Shell">WebShell 清除</button>
+          <button class="btn btn-secondary playbook-btn" data-scenario="Ransomware">🦠 勒索軟體圍堵</button>
+          <button class="btn btn-secondary playbook-btn" data-scenario="Data Leak">📄 機密外洩阻斷</button>
+        </div>
+        <div id="playbook-output" class="llm-output-card" style="display:none; margin-top:1rem; background:#00151a;">
+        </div>
+      </div>
+
+      <!-- 2.0 New Feature: Brand Risk Analyzer -->
+      <div class="card" style="margin-top:1.5rem;">
+        <div class="card-title"><span class="icon">🏷️</span> 品牌冒用風險分析 (O-Branding Risk)</div>
+        <div style="display:flex; gap:0.75rem; align-items:center;">
+          <input type="text" id="brand-input" class="form-input" placeholder="輸入品牌關鍵字或網域" style="flex:1;">
+          <button id="brand-analyze-btn" class="btn btn-primary">🔍 分析仿冒風險</button>
+        </div>
+        <div id="brand-analyze-output" class="llm-output-card" style="display:none; margin-top:1rem;"></div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 5. 學?中? (Learning Center) Section -->
+    <!-- ============================================== -->
+    <section id="learning" class="section">
+      <h1>🎓 學習中心：資安知識進修</h1>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title">🔑 密碼強度與雜湊運算</div>
+        <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+          <input type="text" id="password-demo-input" class="form-input" placeholder="輸入測試密碼"
+            style="flex:1; min-width:220px;">
+          <span id="password-strength-output" style="color:var(--muted);"></span>
+          <button id="password-hash-btn" class="btn btn-secondary">計算 SHA-256</button>
+        </div>
+        <div id="password-hash-output" class="llm-output-card" style="margin-top:0.75rem; display:none;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title">🎣 釣魚郵件判斷模擬器</div>
+        <textarea id="phish-text-input" class="form-input" rows="4" placeholder="貼上疑似釣魚郵件內容..."></textarea>
+        <button id="phish-check-btn" class="btn btn-primary" style="margin-top:0.75rem;">🔍 檢測內容</button>
+        <div id="phish-result-output" class="llm-output-card" style="margin-top:0.75rem; display:none;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title">🛡️ CSRF/XSS 安全編碼小實驗</div>
+        <textarea id="xss-input" class="form-input" rows="3" placeholder="嘗試輸入惡意 script 或 HTML 片段"></textarea>
+        <button id="xss-sanitize-btn" class="btn btn-secondary" style="margin-top:0.5rem;">🧹 清洗並顯示</button>
+        <div id="xss-output" class="llm-output-card" style="margin-top:0.75rem; display:none;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title">🔐 MFA TOTP 體驗</div>
+        <input type="text" id="totp-secret-input" class="form-input" placeholder="輸入 Base32 Secret（如 JBSWY3DPEHPK3PXP）">
+        <button id=" totp-generate-btn" class="btn btn-secondary" style="margin-top:0.5rem;">⏱️ 產生驗證碼</button>
+        <div id="totp-output" class="llm-output-card" style="margin-top:0.75rem; display:none;"></div>
+      </div>
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title">🎭 詐騙情境模擬器</div>
+        <p style="color:var(--muted)">透過互動題目練習辨識紅旗與正確應對。</p>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.5rem;">
+          <button id="fraud-sim-start-btn" class="btn btn-primary">▶️ 開始模擬</button>
+          <button id="fraud-sim-import-btn" class="btn btn-secondary">📥 匯入題庫</button>
+          <input type="file" id="fraud-sim-import-input" accept=".json" style="display:none;">
+          <button id="fraud-sim-load-demo-btn" class="btn btn-secondary">🔄 載入示範題庫</button>
+          <button id="fraud-sim-download-demo-btn" class="btn btn-secondary">⬇️ 下載示範題庫</button>
+        </div>
+        <div id="fraud-sim-output" class="llm-output-card" style="margin-top:0.75rem; display:none;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem; border:2px solid var(--accent);">
+        <div class="card-title">🎣 釣魚郵件找碴挑戰 (Phishing Spotter)</div>
+        <p style="color:var(--muted)">觀察一封信件模擬，找出其中的詐騙紅旗點。這可考驗你的觀察力。</p>
+        <div id="phishing-challenge-container"
+          style="background:#fff; color:#333; padding:1.5rem; border-radius:0.5rem; border:1px solid #ddd; margin-top:1rem; position:relative;">
+          <!-- Phishing Game UI will be rendered here -->
+          <div style="text-align:center; padding:2rem; color:#999;">點擊下方按鈕開始挑戰</div>
+        </div>
+        <div style="display:flex; gap:0.5rem; margin-top:1rem;">
+          <button id="phishing-game-start" class="btn btn-primary">⚔️ 開始挑戰</button>
+          <button id="phishing-game-hint" class="btn btn-secondary" style="display:none;">💡 看提示</button>
+        </div>
+        <div id="phishing-game-feedback" class="llm-output-card"
+          style="display:none; margin-top:1rem; border-color:var(--ok);"></div>
+      </div>
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title">🔒 隱私設定快速檢查</div>
+        <p style="color:var(--muted)">提供常見平台的隱私設定檢查步驟與建議清單。</p>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.5rem;">
+          <button id="privacy-quick-btn" class="btn btn-secondary">📋 產生清單</button>
+          <button id="privacy-quick-import-btn" class="btn btn-secondary">📥 匯入清單</button>
+          <input type="file" id="privacy-quick-import-input" accept=".json" style="display:none;">
+          <button id="privacy-quick-load-demo-btn" class="btn btn-secondary">🔄 載入示範清單</button>
+          <button id="privacy-quick-download-demo-btn" class="btn btn-secondary">⬇️ 下載示範清單</button>
+        </div>
+        <div id="privacy-quick-output" class="llm-output-card" style="margin-top:0.75rem; display:none;">
+        </div>
+      </div>
+
+      <h2>📚 50+ 課程與情報捲軸 (橫向滾動)</h2>
+      <p style="color:var(--muted); margin-bottom: 1rem;">點擊「進入課程」，將由 AI 生成該主題的學習內容。</p>
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title">🕵️‍♂️ 反網路詐騙指南</div>
+        <p style="color:var(--muted)">點擊按鈕，AI 解析常見詐騙手法、識別徵兆與損失預防。</p>
+        <button id="fraud-guide-btn" class="btn btn-secondary" style="margin-top:0.75rem;">📖 開始閱讀</button>
+        <div id="fraud-guide-output" class="llm-output-card" style="margin-top:0.75rem; display:none;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:1rem;">
+        <div class="card-title">🛡️ 個資保護與隱私設定指南</div>
+        <p style="color:var(--muted)">點擊按鈕，AI 提供手機、社群、瀏覽器的隱私設定檢查清單與最佳實踐。</p>
+        <button id="privacy-guide-btn" class="btn btn-secondary" style="margin-top:0.75rem;">📖 開始閱讀</button>
+        <div id="privacy-guide-output" class="llm-output-card" style="margin-top:0.75rem; display:none;">
+        </div>
+      </div>
+
+      <div id="learning-list" class="horizontal-scroller">
+        <!-- Learning items will be generated here -->
+      </div>
+
+      <h2>🕵️‍♂️ 反網路詐騙學習中心 (50+)</h2>
+      <p style="color:var(--muted); margin-bottom: 1rem;">聚焦詐騙類型、話術拆解與情境演練 (橫向滾動)。</p>
+      <div id="fraud-learning-list" class="horizontal-scroller"></div>
+
+      <h2 style="margin-top:1rem;">🔒 個人資料外露學習中心 (50+)</h2>
+      <p style="color:var(--muted); margin-bottom: 1rem;">專注個資治理、外洩稽核與修復 (橫向滾動)。</p>
+      <div id="privacy-learning-list" class="horizontal-scroller"></div>
+
+      <h2 style="margin-top: 3rem;">🎥 資安影音專區</h2>
+      <div class="horizontal-scroller">
+        <div class="scroller-item" style="flex-basis: 250px;">
+          <div class="scroller-title">資安趨勢分析 (YouTube)</div>
+          <p style="font-size:0.9rem; color:var(--muted)">觀看專家深入解析影片</p>
+          <a href="https://www.youtube.com/watch?v=mock_video_id" target="_blank" class="btn btn-secondary"
+            style="width: 100%; margin-top: 1rem;">▶️ 觀看影片</a>
+        </div>
+        <div class="scroller-item" style="flex-basis: 250px;">
+          <div class="scroller-title">官方資安報告 (External Link)</div>
+          <p style="font-size:0.9rem; color:var(--muted)">年度資安白皮書與統計數據</p>
+          <a href="https://www.example.com/report" target="_blank" class="btn btn-secondary"
+            style="width: 100%; margin-top: 1rem;">🔗 前往網頁</a>
+        </div>
+        <div class="scroller-item" style="flex-basis: 250px;">
+          <div class="scroller-title">零信任架構課程 (Course)</div>
+          <p style="font-size:0.9rem; color:var(--muted)">從基礎到實戰的完整課程</p>
+          <a href="https://www.example.com/course" target="_blank" class="btn btn-secondary"
+            style="width: 100%; margin-top: 1rem;">🔗 前往網頁</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 核心能力 (Core Capabilities) Section -->
+    <section id="core" class="section">
+      <h1>⚙️ 核心強大能力</h1>
+
+      <h2>🔥 強大核心功能</h2>
+      <div class="horizontal-scroller">
+        <div class="scroller-item">
+          <div class="scroller-title">1️⃣ 零信任網路存取 (ZTNA)</div>
+          <p>永不信任，持續驗證。嚴格身份驗證與授權，僅允許授權主體訪問特定資源。</p>
+          <ul style="list-style-type:disc; padding-left:20px;">
+            <li>功能：零信任存取、持續驗證</li>
+            <li>功能：最小權限、避免內網暴露</li>
+            <li>優勢：取代 VPN、細粒度控制、支援遠端與合作夥伴</li>
+          </ul>
+        </div>
+        <div class="scroller-item">
+          <div class="scroller-title">2️⃣ 雲端存取安全代理 (CASB)</div>
+          <p>管控雲端應用存取，整合 DLP 與威脅防護，確保雲端數據安全。</p>
+          <ul style="list-style-type:disc; padding-left:20px;">
+            <li>功能：管控 SaaS 存取、加密、憑證、行為監控</li>
+            <li>優勢：防止未授權存取與外洩</li>
+          </ul>
+        </div>
+        <div class="scroller-item">
+          <div class="scroller-title">3️⃣ 安全網路閘道 (SWG)</div>
+          <p>保護 Web 存取安全，過濾惡意網站、阻擋釣魚與控制網路流量。</p>
+          <ul style="list-style-type:disc; padding-left:20px;">
+            <li>功能：URL 過濾、惡意軟體防護、監測異常活動</li>
+            <li>優勢：含 DLP 功能、員工日常上網防護</li>
+          </ul>
+        </div>
+        <div class="scroller-item">
+          <div class="scroller-title">4️⃣ 防火牆即服務 (FWaaS)</div>
+          <p>雲端交付防火牆能力，包含入侵防禦、封包過濾與應用控制。</p>
+          <ul style="list-style-type:disc; padding-left:20px;">
+            <li>功能：防護企業邊界、檢測並阻擋威脅</li>
+            <li>優勢：降低硬體維護、支援多站點、整合 IPS</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>🚀 SSE 安全服務邊緣的優勢</h2>
+      <div class="horizontal-scroller">
+        <div class="scroller-item">
+          <div class="scroller-title">統一安全策略</div>
+          <p>整合多項安全功能於單一平台，簡化管理並降低成本。</p>
+        </div>
+        <div class="scroller-item">
+          <div class="scroller-title">支援零信任模型</div>
+          <p>以精細的存取控制與全方位防護，確保企業安全。</p>
+        </div>
+        <div class="scroller-item">
+          <div class="scroller-title">即時威脅防禦</div>
+          <p>即時偵測威脅並在邊緣端快速阻擋。</p>
+        </div>
+        <div class="scroller-item">
+          <div class="scroller-title">彈性辦公安全</div>
+          <p>無論在何處，都能獲得一致的防護，支援任何地點工作。</p>
+        </div>
+      </div>
+
+      <h2>🛡️ CIA 資安三要素</h2>
+      <div class="horizontal-scroller">
+        <div class="scroller-item">
+          <div class="scroller-title">機密性 (Confidentiality)</div>
+          <ul style="list-style-type:disc; padding-left:20px;">
+            <li>措施：加密、權限管理、存取控制、數據分級</li>
+            <li>案例：AES-256 加密、RBAC 存取控管</li>
+          </ul>
+        </div>
+        <div class="scroller-item">
+          <div class="scroller-title">完整性 (Integrity)</div>
+          <ul style="list-style-type:disc; padding-left:20px;">
+            <li>措施：雜湊簽章、版本控制、雙人審核</li>
+            <li>案例：SHA-256 驗證、稽核日誌異動</li>
+          </ul>
+        </div>
+        <div class="scroller-item">
+          <div class="scroller-title">可用性 (Availability)</div>
+          <ul style="list-style-type:disc; padding-left:20px;">
+            <li>措施：高可用架構、災難演練、DDoS 緩解</li>
+            <li>案例：多區部署、自動擴展、流量清洗中心</li>
+          </ul>
+        </div>
+        <div class="scroller-item">
+          <div class="scroller-title">延伸要素</div>
+          <ul style="list-style-type:disc; padding-left:20px;">
+            <li>身份認證與授權 (多因子、最小權限)</li>
+            <li>不可歸責性 (完整稽核軌跡與告警)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 6. 互動測驗 (Quiz) Section - 強固 -->
+    <!-- ============================================== -->
+    <section id="quiz" class="section">
+      <h1>🧩 資安實戰測驗</h1>
+
+
+      <div class="card mb-2">
+        <div class="card-title">🏆 資安安全知識挑戰</div>
+        <p>資安安全是數位轉型的基石。透過定期測驗與學習，您可以增強對網路威脅的識別能力與防範技巧。本測驗包含 50 題挑戰，旨在戰並強化您的資安知識。</p>
+      </div>
+
+      <div class="card" style="max-width: 900px; margin: 0 auto;">
+        <div class="card-title">🛡️ 資安實戰測驗</div>
+
+        <div class="quiz-stats">
+          <div style="flex-grow: 1;">
+            <p id="score-display" style="font-size: 1.2rem; font-weight: bold; color: var(--accent);">得分：0 / 0</p>
+            <div style="margin-top: 0.5rem;">
+              <button id="read-question-btn" class="btn btn-secondary" style="width: 100%;">
+                <div class="loader"></div>
+                <span>🔊 語音讀題</span>
+              </button>
+            </div>
+          </div>
+          <!-- Quiz Pie Chart -->
+          <div style="height: 150px; width: 150px; margin: 0 auto;">
+            <canvas id="quizPieChart"></canvas>
+          </div>
+        </div>
+
+        <div class="quiz-question-box" style="margin-top: 1rem;">
+          <h2 id="question-text" style="border: none; margin: 0; padding: 0;">載入中...</h2>
+        </div>
+
+        <div id="options-container" class="quiz-options-container" style="margin-top: 1.5rem;">
+          <!-- Quiz options will be inserted here -->
+        </div>
+
+        <div id="result-message" style="margin-top: 1rem; font-weight: 600;"></div>
+
+        <div class="btn-group" style="justify-content: space-between; display:flex; margin-top:1rem;">
+          <button id="next-btn" class="btn btn-primary" style="display:none;">下一題 &raquo;</button>
+          <button id="restart-btn" class="btn btn-primary" style="display:none;">重新測驗</button>
+        </div>
+
+        <!-- Quiz Leaderboard -->
+        <div class="card" style="margin-top: 2.5rem; background: rgba(0,0,0,0.2);">
+          <div class="card-title"><span class="icon">🏆</span> 本地測驗排行榜</div>
+          <table style="width:100%; border-collapse:collapse; margin-top:0.5rem; font-size:0.9rem;">
+            <thead>
+              <tr style="border-bottom:1px solid var(--glass-border);">
+                <th style="text-align:left; padding:0.5rem; color:var(--muted);">排名</th>
+                <th style="text-align:left; padding:0.5rem; color:var(--muted);">日期</th>
+                <th style="text-align:right; padding:0.5rem; color:var(--muted);">得分</th>
+              </tr>
+            </thead>
+            <tbody id="quiz-leaderboard-body">
+              <!-- Leaderboard items will be loaded here -->
+            </tbody>
+          </table>
+          <button id="clear-leaderboard-btn" class="btn btn-secondary"
+            style="margin-top:1rem; width:100%; font-size:0.8rem;">清除紀錄</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 7. 技術支援 (Technical Support) Section -->
+    <!-- ============================================== -->
+    <section id="support" class="section">
+      <h1>🛠️ 技術支援中心</h1>
+
+
+      <div class="dashboard-grid">
+        <div class="card col-6">
+          <div class="card-title">緊急聯繫電話</div>
+          <div class="metric-value" style="color: var(--danger);">+886 0907350113</div>
+          <div class="metric-label">24/7 全年無休緊急支援</div>
+        </div>
+        <div class="card col-6">
+          <div class="card-title">Email 聯絡信箱</div>
+          <div class="metric-value" style="font-size: 2rem; color: var(--accent);">j0917326812@gmail.com</div>
+          <div class="metric-label">一般技術諮詢與案件提交</div>
+        </div>
+      </div>
+
+      <h2 style="margin-top: 3rem;">💬 支援與建議</h2>
+      <div class="card">
+        <form id="support-form">
+          <div class="form-group">
+            <label for="support-name" style="display: block; margin-bottom: 0.5rem;">聯絡人姓名</label>
+            <input type="text" id="support-name" class="form-input" placeholder="您的姓名">
+          </div>
+          <div class="form-group">
+            <label for="support-issue" style="display: block; margin-bottom: 0.5rem;">問題描述</label>
+            <textarea id="support-issue" class="form-input" rows="5" placeholder="請詳細描述您遇到的問題..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">提交表單</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 8. 業務諮詢 (Business Consultation) Section -->
+    <!-- ============================================== -->
+    <section id="business" class="section">
+      <h1>🏢 業務諮詢與合作</h1>
+
+      <div class="card">
+        <div class="card-title">企業方案洽談</div>
+        <p style="color:var(--muted)">我們的專家團隊提供客製化資安架構規劃，以滿足各產業需求。</p>
+        <ul style="padding-left: 20px; list-style-type: square; color: var(--text);">
+          <li>資安架構評估與設計</li>
+          <li>合規與供應鏈風險管理</li>
+          <li>技術戰略合作夥伴關係</li>
+        </ul>
+        <a href="mailto:j0917326812@gmail.com" class="btn btn-primary" style="margin-top: 1rem;">聯繫業務諮詢</a>
+      </div>
+
+      <h2 style="margin-top: 3rem;">🌟 核心價值與願景</h2>
+      <div id="core-vision-output" class="llm-output-card">
+        <p style="color:var(--muted)">點擊上方按鈕以顯示資安重要性介紹，此處將自動填入企業核心價值與願景的詳細介紹。</p>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 9. 媒體中心 (Media) Section -->
+    <!-- ============================================== -->
+    <section id="media" class="section">
+      <h1>🌐 媒體中心：最新快訊與發布</h1>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="card-title">🚨 官方新聞發布</div>
+          <p>CyberShield 榮獲 2024 年度亞洲最佳資安創新解決方案獎項。</p>
+          <p class="status-text mt-1">2024年12月15日</p>
+          <button id="read-news-btn" class="btn btn-secondary mt-1">閱讀完整報導</button>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 媒體資源包</div>
+          <p>下載官方品牌資產、新聞稿以及高解析度產品圖檔。</p>
+          <button id="download-assets-btn" class="btn btn-primary mt-1">立即下載 (ZIP)</button>
+        </div>
+        <div class="card">
+          <div class="card-title">📧 媒體聯絡</div>
+          <p>請透過以下電子信箱連繫我們的公關團隊，安排採訪或索取資訊。</p>
+          <div class="metric-value" style="font-size: 1.5rem;">media@cybershield.com</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 10. 人才招募 (Recruitment) Section -->
+    <!-- ============================================== -->
+    <section id="recruitment" class="section">
+      <h1>🤝 加入我們：資安英雄招募中</h1>
+
+      <div class="card">
+        <div class="card-title">🔥 熱門職缺</div>
+        <ul style="padding-left: 20px; list-style-type: square; color: var(--text);">
+          <li>高級資安架構師 (Security Architect)</li>
+          <li>滲透測試工程師 (Penetration Tester)</li>
+          <li>威脅情報分析師 (Threat Intel Analyst)</li>
+          <li>SOC 監控工程師 (24/7 Shift)</li>
+          <li>資安產品經理 (Product Manager)</li>
+        </ul>
+        <button id="recruitment-list-btn" class="btn btn-primary mt-1">查看所有職位空缺</button>
+      </div>
+
+      <div class="card mt-2">
+        <div class="card-title">💡 為什麼選擇 CyberShield?</div>
+        <p>我們提供國際化的工作環境、先進的安全工具實驗室以及具備競爭力的薪酬包。</p>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 11. AI 戰情室 (AI War Room) Section - NEW -->
+    <!-- ============================================== -->
+    <section id="ai-war-room" class="section">
+      <h1>🤖 AI 戰情室：即時智能指揮中心</h1>
+      <div class="dashboard-grid">
+        <div class="card col-8">
+          <div class="card-title"><span class="icon">📡</span> 當前全球威脅概況 (AI 生成)</div>
+          <div id="ai-war-room-summary" class="llm-output-card" style="min-height:200px;">
+            正在與 AI 指揮官連線中... 預計產出即時摘要。
+          </div>
+          <button id="refresh-ai-summary" class="btn btn-primary" style="margin-top:1rem;">🔄 重新整理戰情報告</button>
+        </div>
+        <div class="card col-4">
+          <div class="card-title"><span class="icon">🧠</span> 策略建議 (Tactical Strategy)</div>
+          <div id="ai-tactical-output" style="font-size:0.9rem; color:var(--text); line-height:1.6;">
+            分析中...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 12. 合規中心 (Compliance Center) Section - NEW -->
+    <!-- ============================================== -->
+    <section id="compliance" class="section">
+      <h1>⚖️ 合規性與治理中心</h1>
+      <div class="dashboard-grid">
+        <div class="card col-4">
+          <div class="card-title"><span class="icon">📊</span> ISO 27001 合規進度</div>
+          <div class="metric-value">92%</div>
+          <div style="height:8px; background:rgba(255,255,255,0.1); border-radius:4px; overflow:hidden;">
+            <div style="width:92%; height:100%; background:var(--ok);"></div>
+          </div>
+        </div>
+        <div class="card col-4">
+          <div class="card-title"><span class="icon">🛡️</span> GDPR 資料保護</div>
+          <div class="metric-value">Pass</div>
+          <p style="color:var(--ok)">符合最高安全級別</p>
+        </div>
+        <div class="card col-4">
+          <div class="card-title"><span class="icon">📈</span> NIST 框架對齊</div>
+          <div class="metric-value">85%</div>
+          <div style="height:8px; background:rgba(255,255,255,0.1); border-radius:4px; overflow:hidden;">
+            <div style="width:85%; height:100%; background:var(--accent);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 13. 威脅情資 (Intelligence Feed) Section - NEW -->
+    <!-- ============================================== -->
+    <section id="intelligence" class="section">
+      <h1>🔗 威脅情資中心 (Intelligence Feed)</h1>
+      <div class="card">
+        <div class="card-title"><span class="icon">📰</span> 最新資安威脅動態</div>
+        <div id="intel-feed-container" style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="loading-spinner">載入情資中...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- 14. 常見問題與工單 (FAQ & Ticket) Section -->
+    <!-- ============================================== -->
+    <section id="faq-support" class="section">
+      <h1>🛠️ 技術支援中心 (FAQ & 工單)</h1>
+      <div class="dashboard-grid">
+        <div class="card col-6">
+          <div class="card-title"><span class="icon">❓</span> 常見問題 (FAQ)</div>
+          <details style="margin-bottom:1rem; cursor:pointer;">
+            <summary style="font-weight:700; color:var(--accent);">如何更換 API Key?</summary>
+            <p style="margin-top:0.5rem; color:var(--muted)">至「設置」分頁貼上新的 Key 並確認即可。</p>
+          </details>
+          <details style="margin-bottom:1rem; cursor:pointer;">
+            <summary style="font-weight:700; color:var(--accent);">地圖更新頻率是多少?</summary>
+            <p style="margin-top:0.5rem; color:var(--muted)">約每 5-10 秒會根據模擬器隨機更新點位。</p>
+          </details>
+        </div>
+        <div class="card col-6">
+          <div class="card-title"><span class="icon">📨</span> 線上工單</div>
+          <form id="online-ticket-form">
+            <input type="text" class="form-input" placeholder="問題主旨" style="margin-bottom:1rem;" required>
+            <textarea class="form-input" rows="4" placeholder="請詳細描述您的問題..." required></textarea>
+            <button type="submit" class="btn btn-primary" style="margin-top:1rem;">送出工單</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Modal for Details -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal-content">
+      <span class="modal-close" id="modal-close">&times;</span>
+      <h2 id="modal-title" style="margin-top: 0; color: var(--accent);">詳細介紹</h2>
+      <div id="modal-body" class="llm-output-card" style="margin-top: 1.5rem; border: none; padding: 0;">
+        <!-- LLM generated content goes here -->
+      </div>
+    </div>
+  </div>
+
+
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/visuals.js"></script>
+  <script src="assets/js/tools.js"></script>
+  <script src="assets/js/learning.js"></script>
+</body>
+
+</html>
